@@ -161,10 +161,13 @@ nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.6)}
 .contact-value a{color:#fff;transition:color .2s}
 .contact-value a:hover{color:var(--copper)}
 .contact-right h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:20px}
-.booking-frame{width:100%;height:560px;border:none;border:1px solid var(--border);background:var(--dark-3)}
+.booking-frame-box{border:1px solid var(--border);background:var(--dark-3)}
+.booking-frame{display:block;width:100%;height:760px;min-height:240px;border:0;color-scheme:light}
 .booking-link{display:block;margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
 .booking-link a{color:var(--copper);font-weight:600}
 .booking-link a:hover{color:var(--copper-lt)}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:48px}.contact-section{padding:72px 0}}
+body.mobile-sim .contact-grid{grid-template-columns:1fr;gap:48px}
 
 footer{background:#000;padding:80px 0 0}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -579,8 +582,10 @@ footer{background:#000;padding:80px 0 0}
       </div>
       <div class="contact-right">
         <h3>Book Your Free Estimate</h3>
-        <iframe class="booking-frame" src="https://app.theexpertassistant.com/book/copper-line-electric" title="Book a Free Estimate with Copper Line Electric" loading="lazy"></iframe>
-        <div class="booking-link">Prefer to open directly? <a href="https://app.theexpertassistant.com/book/copper-line-electric" target="_blank">Open booking page &rarr;</a></div>
+        <div class="booking-frame-box">
+          <iframe class="booking-frame" id="booking-frame" src="https://app.theexpertassistant.com/book/copper-line-electric?embed=1" title="Book a Free Estimate with Copper Line Electric" loading="lazy"></iframe>
+        </div>
+        <div class="booking-link">Prefer to open directly? <a href="https://app.theexpertassistant.com/book/copper-line-electric" target="_blank" rel="noopener">Open booking page &rarr;</a></div>
       </div>
     </div>
   </div>
@@ -658,6 +663,22 @@ footer{background:#000;padding:80px 0 0}
 body.mobile-sim{max-width:390px!important;margin:0 auto!important;box-shadow:0 0 0 3px #C87533,0 0 0 6px rgba(200,117,51,.2)!important}
 </style>
 <button id="dev-mobile-toggle" onclick="(function(){var b=document.body,on=b.classList.toggle('mobile-sim'),btn=document.getElementById('dev-mobile-toggle');btn.textContent=on?'🖥 Desktop':'📱 Mobile';window.scrollTo(0,0);})()">📱 Mobile</button>
+<script>
+/* Booking form frame: the form (app.theexpertassistant.com/book/...?embed=1) reports its own height so the frame
+   fits it with no scrollbar of its own. Only a message from that origin, sent by THIS frame, is believed. */
+(function(){
+  var frame=document.getElementById('booking-frame');
+  if(!frame) return;
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://app.theexpertassistant.com'||e.source!==frame.contentWindow) return;
+    var d=e.data;
+    if(!d||d.type!=='ea-booking:height') return;
+    var h=Number(d.height);
+    if(!isFinite(h)||h<=0||h>5000) return;
+    frame.style.height=Math.ceil(h)+'px';
+  });
+})();
+</script>
 <script>
 document.querySelectorAll('.yrs-since-1984').forEach(function(el){el.textContent=new Date().getFullYear()-1984;});
 document.getElementById('footer-year').textContent=new Date().getFullYear();
