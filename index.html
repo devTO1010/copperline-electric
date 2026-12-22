@@ -59,6 +59,7 @@ nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.6)}
 .nav-links a:hover{color:#fff}
 .nav-links a:hover::after{width:100%}
 .nav-cta{flex-shrink:0}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;background:transparent;border:1px solid var(--border);color:#fff;cursor:pointer}
 
 .hero{min-height:0;height:calc(100vh - 154px);position:relative;display:flex;flex-direction:column;background:var(--dark);overflow:hidden}
 .hero-photo{position:absolute;top:0;left:0;height:100%;width:auto;max-width:78%;object-fit:contain;object-position:left top;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to right,black 74%,transparent 86%);mask-image:linear-gradient(to right,black 74%,transparent 86%)}
@@ -167,7 +168,6 @@ nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.6)}
 .booking-link a{color:var(--copper);font-weight:600}
 .booking-link a:hover{color:var(--copper-lt)}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:48px}.contact-section{padding:72px 0}}
-body.mobile-sim .contact-grid{grid-template-columns:1fr;gap:48px}
 
 footer{background:#000;padding:80px 0 0}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.06)}
@@ -200,6 +200,69 @@ footer{background:#000;padding:80px 0 0}
   .hero{background-position:22% center}
   .container{max-width:1400px}
 }
+
+/* Tablet */
+@media(max-width:1100px){
+  .nav-links{gap:20px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .about-cols{gap:48px}
+  .test-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+/* Stacked layout: menu button, photo above the headline */
+@media(max-width:1180px){
+  section[id]{scroll-margin-top:70px}
+  .nav-inner{gap:12px}
+  .nav-cta{margin-left:auto}
+  .nav-toggle{display:flex}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--dark-2);border-bottom:1px solid var(--border);padding:8px 24px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:14px 0;font-size:14px}
+  .nav-links a::after{display:none}
+  .hero{height:auto}
+  .hero-photo{position:static;width:100%;max-width:none;height:clamp(300px,55vw,520px);object-fit:cover;object-position:center 40%;-webkit-mask-image:linear-gradient(to bottom,black 75%,transparent);mask-image:linear-gradient(to bottom,black 75%,transparent)}
+  .hero-content{justify-content:flex-start;padding:24px 24px 0}
+  .hero-box{max-width:none;border-right:0;padding-right:0;text-align:left}
+  .hero-eyebrow,.hero-ctas{justify-content:flex-start}
+  .hero-sub{margin-left:0;max-width:560px}
+  .hero-ctas{margin-bottom:36px}
+  .hero-stats-bar{padding:0 24px 40px}
+  .hero-stats{width:100%}
+}
+/* Phone */
+@media(max-width:700px){
+  .utility-hours{display:none}
+  .services-section,.about-section,.testimonials-section{padding:72px 0}
+  .section-header,.test-header{margin-bottom:36px}
+  .services-grid,.about-cols,.cta-grid{grid-template-columns:1fr}
+  .service-card{min-height:280px}
+  .about-cols{gap:32px}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .test-card{padding:28px 24px}
+  .cta-band{padding:64px 0}
+  .cta-grid{gap:36px}
+  .cta-right{text-align:left}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+}
+@media(max-width:480px){
+  .utility-email{display:none}
+  .hero h1{font-size:clamp(36px,11.5vw,44px)}
+  .hero-ctas .btn-copper,.hero-ctas .btn-ghost{width:100%;justify-content:center}
+  .nav-inner{padding:0 16px}
+  .nav-logo{gap:8px}
+  .nav-logo-text{font-size:13px}
+  .nav-cta .btn-copper{padding:11px 12px!important;font-size:11px!important;letter-spacing:.02em}
+  .nav-cta-long{display:none}
+  .footer-grid{gap:36px 24px}
+  .footer-brand,.footer-contact{grid-column:1/-1}
+}
+@media(max-width:389px){
+  .nav-logo{flex-shrink:1}
+  .nav-logo-text span{display:none}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .contact-value{font-size:14px;overflow-wrap:anywhere}
+}
+@media(max-width:345px){.nav-cta{display:none}.nav-toggle{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -211,11 +274,11 @@ footer{background:#000;padding:80px 0 0}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
         (502) 714-0828
       </a>
-      <a href="mailto:office@copperlineelectricky.com" class="utility-item">
+      <a href="mailto:office@copperlineelectricky.com" class="utility-item utility-email">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         office@copperlineelectricky.com
       </a>
-      <span class="utility-item">
+      <span class="utility-item utility-hours">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         Mon&ndash;Fri 8am&ndash;5pm
       </span>
@@ -240,7 +303,7 @@ footer{background:#000;padding:80px 0 0}
         <span>Louisville, KY</span>
       </div>
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#services">Projects</a></li>
@@ -248,8 +311,11 @@ footer{background:#000;padding:80px 0 0}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="https://app.theexpertassistant.com/book/copper-line-electric" target="_blank" class="btn-copper" style="padding:11px 22px;font-size:12px;">Book Free Estimate</a>
+      <a href="https://app.theexpertassistant.com/book/copper-line-electric" target="_blank" class="btn-copper" style="padding:11px 22px;font-size:12px;"><span>Book <span class="nav-cta-long">Free </span>Estimate</span></a>
     </div>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -628,7 +694,7 @@ footer{background:#000;padding:80px 0 0}
           <li><a href="https://app.theexpertassistant.com/book/copper-line-electric" target="_blank">Book an Estimate</a></li>
         </ul>
       </div>
-      <div class="footer-col">
+      <div class="footer-col footer-contact">
         <h4>Contact</h4>
         <div class="footer-contact-item">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
@@ -657,12 +723,6 @@ footer{background:#000;padding:80px 0 0}
   </div>
 </footer>
 
-<style>
-#dev-mobile-toggle{position:fixed;bottom:24px;right:24px;z-index:99999;background:#1C1C1C;color:#F0EDE6;border:1px solid #C87533;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,0,0,.5);transition:background .2s}
-#dev-mobile-toggle:hover{background:#C87533;color:#fff}
-body.mobile-sim{max-width:390px!important;margin:0 auto!important;box-shadow:0 0 0 3px #C87533,0 0 0 6px rgba(200,117,51,.2)!important}
-</style>
-<button id="dev-mobile-toggle" onclick="(function(){var b=document.body,on=b.classList.toggle('mobile-sim'),btn=document.getElementById('dev-mobile-toggle');btn.textContent=on?'🖥 Desktop':'📱 Mobile';window.scrollTo(0,0);})()">📱 Mobile</button>
 <script>
 /* Booking form frame: the form (app.theexpertassistant.com/book/...?embed=1) reports its own height so the frame
    fits it with no scrollbar of its own. Only a message from that origin, sent by THIS frame, is believed. */
@@ -684,6 +744,13 @@ document.querySelectorAll('.yrs-since-1984').forEach(function(el){el.textContent
 document.getElementById('footer-year').textContent=new Date().getFullYear();
 var nav=document.getElementById('main-nav');
 window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>10);});
+(function(){
+  var btn=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');
+  function set(open){links.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);}
+  btn.addEventListener('click',function(){set(!links.classList.contains('open'));});
+  links.addEventListener('click',function(e){if(e.target.closest('a')) set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){set(false);btn.focus();}});
+})();
 (function(){
   var track=document.querySelector('.marquee-track');
   var items=track.querySelectorAll('.marquee-item');
